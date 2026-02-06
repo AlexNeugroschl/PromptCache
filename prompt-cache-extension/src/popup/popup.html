@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Prompt Cache</h1>
+
+        <!-- View 1: Prompt List -->
+        <div id="listView" class="view active">
+            <div id="header">
+                <h2>My Prompts</h2>
+                <div class="header-buttons">
+                    <button id="toggleAddBtn" class="btn btn-add">+ Add</button>
+                    <button id="editPromptsBtn" class="btn btn-edit-mode">✎ Edit</button>
+                </div>
+            </div>
+
+            <div id="addFormSection" class="input-section hidden">
+                <h3>Add New Prompt</h3>
+                <input type="text" id="titleInput" placeholder="Title/Label" />
+                <label class="template-label">Prompt Template</label>
+                <textarea id="promptInput" rows="6"
+                    placeholder="Enter your prompt template...&#10;Use [USER_PROMPT: &quot;label&quot;] for placeholders"></textarea>
+                <div class="add-form-buttons">
+                    <button id="addBtn" class="btn btn-primary">Add</button>
+                    <button id="cancelAddBtn" class="btn btn-secondary">Cancel</button>
+                </div>
+            </div>
+
+            <ul id="promptList" class="prompt-list"></ul>
+        </div>
+
+        <!-- View 2: Fill Form -->
+        <div id="formView" class="view">
+            <button id="backBtn" class="btn btn-secondary">← Back</button>
+            <h2 id="formTitle"></h2>
+            <div id="formContainer"></div>
+            <button id="copyBtn" class="btn btn-primary">Copy Completed Prompt</button>
+        </div>
+
+        <!-- View 3: Edit Prompt -->
+        <div id="editView" class="view">
+            <button id="editBackBtn" class="btn btn-secondary">← Back</button>
+            <h2>Edit Prompt</h2>
+            <input type="text" id="editTitleInput" placeholder="Title/Label" />
+            <label class="template-label">Prompt Template</label>
+            <textarea id="editInput" rows="8"></textarea>
+            <div class="edit-buttons">
+                <button id="saveEditBtn" class="btn btn-primary">Save</button>
+                <button id="cancelEditBtn" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+
+        <script src="popup.js"></script>
+</body>
+
+</html>
