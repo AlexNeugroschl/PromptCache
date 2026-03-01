@@ -77,13 +77,17 @@ if (document.readyState === 'loading') {
 
 // Functions
 function toggleAddForm() {
-    addFormSection.classList.toggle('hidden');
+    switchView('addView');
 }
 
 function hideAddForm() {
-    addFormSection.classList.add('hidden');
     titleInput.value = "";
     promptInput.value = "";
+    switchView('listView');
+}
+
+function showAddView() {
+    switchView('addView');
 }
 
 function toggleEditMode() {
@@ -317,6 +321,8 @@ function switchView(viewId) {
     listView.classList.remove('active');
     formView.classList.remove('active');
     editView.classList.remove('active');
+    addFormSection.classList.add('hidden');
+    document.body.classList.remove('add-view', 'edit-view');
 
     if (viewId === 'listView') {
         listView.classList.add('active');
@@ -324,6 +330,11 @@ function switchView(viewId) {
         formView.classList.add('active');
     } else if (viewId === 'editView') {
         editView.classList.add('active');
+        document.body.classList.add('edit-view');
+    } else if (viewId === 'addView') {
+        listView.classList.add('active'); // Keep the list view active
+        addFormSection.classList.remove('hidden');
+        document.body.classList.add('add-view');
     }
 }
 

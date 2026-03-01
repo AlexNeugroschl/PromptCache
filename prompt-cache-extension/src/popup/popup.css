@@ -55,6 +55,13 @@ h2 {
     flex-direction: column;
 }
 
+body.add-view #header,
+body.edit-view #header,
+body.add-view #promptList,
+body.edit-view #promptList {
+    display: none;
+}
+
 /* Header */
 #header {
     display: flex;
